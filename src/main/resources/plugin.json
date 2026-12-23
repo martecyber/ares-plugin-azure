@@ -1,0 +1,11 @@
+{
+  "id": "azure",
+  "version": "1.0.0-beta1",
+  "displayName": "Azure",
+  "vendor": "Martín Romera",
+  "license": "Proprietary",
+  "description": "Azure subscriptions, resource groups, resources and identities as assets, imported from `az` CLI JSON output. Required by the plugins about specific Azure services.",
+  "sdkVersion": "1",
+  "minAresApiVersion": "1.0.0-beta29",
+  "minAresUiVersion": "1.0.0-beta22"
+}

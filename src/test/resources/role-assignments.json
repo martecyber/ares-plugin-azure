@@ -1,0 +1,5 @@
+[
+ {"id":"/x/1","principalId":"bbbbbbbb-0000-0000-0000-000000000002","principalName":"99999999-0000-0000-0000-000000000009","principalType":"ServicePrincipal","roleDefinitionName":"Contributor","scope":"/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/RG-Apim"},
+ {"id":"/x/2","principalId":"bbbbbbbb-0000-0000-0000-000000000002","principalName":"99999999-0000-0000-0000-000000000009","principalType":"ServicePrincipal","roleDefinitionName":"Reader","scope":"/subscriptions/11111111-2222-3333-4444-555555555555"},
+ {"id":"/x/3","principalId":"eeeeeeee-0000-0000-0000-000000000005","principalName":"ana@contoso.com","principalType":"User","roleDefinitionName":"Owner","scope":"/providers/Microsoft.Management/managementGroups/root"}
+]

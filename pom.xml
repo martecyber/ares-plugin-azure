@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<project
+    xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd"
+>
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.martecyber.plugins</groupId>
+    <artifactId>ares-plugin-azure</artifactId>
+    <!-- CI-friendly ${revision}: ares-plugin-azure-apim compiles against this module's published
+         jar, so it is also deployed to GitHub Packages. Kept equal to plugin.json's "version". -->
+    <version>${revision}</version>
+    <packaging>jar</packaging>
+    <name>Ares ASM plugin — Azure</name>
+    <description>
+        Base Azure plugin: asset types and relationships (subscription, resource group, resource,
+        identity) and the importer of `az ... -o json` output. Plugins about one Azure service
+        depend on it.
+    </description>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <spring-boot.version>3.5.7</spring-boot.version>
+        <!-- Must match the version actually published to martecyber/ares-sdk's GitHub Packages
+             (public, no credential needed to resolve it in CI). -->
+        <ares-sdk.version>1.0.0-beta6</ares-sdk.version>
+        <revision>1.0.0-beta1</revision>
+    </properties>
+
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>Maven Packages</name>
+            <url>https://maven.pkg.github.com/martecyber/ares-plugin-azure</url>
+        </repository>
+    </distributionManagement>
+
+    <!-- Read-only: resolves the ares-sdk dependency below from its own repo's public GitHub
+         Packages Maven registry now that this plugin is a standalone repo (no more monorepo
+         reactor build to resolve it from). -->
+    <repositories>
+        <repository>
+            <id>github</id>
+            <url>https://maven.pkg.github.com/martecyber/ares-sdk</url>
+        </repository>
+    </repositories>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <!-- The plugin SDK's own extension-point interfaces/DTOs — provided, not
+             compile: resolved at runtime from ares-core's own classpath (ares-core
+             itself depends on ares-sdk). This plugin has no ares-core dependency at
+             all: it only needs the ares-sdk contract. -->
+        <dependency>
+            <groupId>com.martecyber.ares</groupId>
+            <artifactId>ares-sdk</artifactId>
+            <version>${ares-sdk.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-launcher</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>${project.artifactId}-${project.version}</finalName>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.14.1</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.4.2</version>
+            </plugin>
+            <!-- Installed locally so that dependent plugins can compile against it. -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-install-plugin</artifactId>
+                <version>3.1.4</version>
+            </plugin>
+            <!-- Resolves ${revision} in the deployed POM. -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>flatten-maven-plugin</artifactId>
+                <version>1.6.0</version>
+                <configuration>
+                    <updatePomFile>true</updatePomFile>
+                    <flattenMode>resolveCiFriendliesOnly</flattenMode>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>flatten</id>
+                        <phase>process-resources</phase>
+                        <goals><goal>flatten</goal></goals>
+                    </execution>
+                    <execution>
+                        <id>flatten.clean</id>
+                        <phase>clean</phase>
+                        <goals><goal>clean</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>

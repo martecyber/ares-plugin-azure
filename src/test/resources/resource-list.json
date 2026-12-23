@@ -1,0 +1,7 @@
+[
+ {"id":"/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/RG-Apim/providers/Microsoft.ApiManagement/service/contoso-apim","name":"contoso-apim","type":"Microsoft.ApiManagement/service",
+  "location":"westeurope","resourceGroup":"RG-Apim","sku":{"name":"Developer","capacity":1},"tags":{"env":"prod"},
+  "identity":{"type":"SystemAssigned, UserAssigned","principalId":"bbbbbbbb-0000-0000-0000-000000000002",
+    "userAssignedIdentities":{"/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/RG-Apim/providers/Microsoft.ManagedIdentity/userAssignedIdentities/apim-id":{"principalId":"cccccccc-0000-0000-0000-000000000003","clientId":"dddddddd-0000-0000-0000-000000000004"}}}},
+ {"id":"/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/RG-Apim/providers/Microsoft.Sql/servers/sql1/databases/db1","name":"sql1/db1","type":"Microsoft.Sql/servers/databases","location":"westeurope"}
+]
