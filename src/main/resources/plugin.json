@@ -2,7 +2,7 @@
   "id": "azure",
   "version": "1.0.0-beta1",
   "displayName": "Azure",
-  "vendor": "Martín Romera",
+  "vendor": "Mart\u00edn Romera",
   "license": "Proprietary",
   "description": "Azure subscriptions, resource groups, resources and identities as assets, imported from `az` CLI JSON output. Required by the plugins about specific Azure services.",
   "sdkVersion": "1",
